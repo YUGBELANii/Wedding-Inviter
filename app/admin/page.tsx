@@ -24,7 +24,8 @@ export default function AdminPage() {
   const [kind,setKind]=useState("single"),[label,setLabel]=useState(""),[names,setNames]=useState(""),[phone,setPhone]=useState(""),[count,setCount]=useState("1");
   const [eventTitle,setEventTitle]=useState(""),[eventDate,setEventDate]=useState(""),[eventVenue,setEventVenue]=useState(""),[eventDescription,setEventDescription]=useState(""),[imageUrl,setImageUrl]=useState(""),[imageCaption,setImageCaption]=useState("");
   const [search,setSearch]=useState("");
-  const [uploading,setUploading]=useState(false);\n  const [themeSaving,setThemeSaving]=useState(false);
+  const [uploading,setUploading]=useState(false);
+  const [themeSaving,setThemeSaving]=useState(false);
 
   async function refresh(uid:string) {
     if(!supabase)return;
