@@ -19,23 +19,25 @@ grant select, insert, update, delete on public.wedding_events to authenticated;
 alter table public.invitations add column if not exists rsvp_guest_count integer, add column if not exists rsvp_note text;
 alter table public.invitations drop constraint if exists invitations_rsvp_guest_count_check;
 alter table public.invitations add constraint invitations_rsvp_guest_count_check check (rsvp_guest_count is null or (rsvp_guest_count >= 0 and rsvp_guest_count <= guest_count));
+alter table public.invitations drop constraint if exists invitations_guest_count_covers_named_invitees;
+alter table public.invitations add constraint invitations_guest_count_covers_named_invitees check (guest_count >= cardinality(invitee_names));
 create or replace function public.prevent_duplicate_invitee_names()
 returns trigger language plpgsql set search_path = '' as $$
 declare duplicate_name text;
 begin
   perform pg_advisory_xact_lock(hashtext(new.wedding_id::text));
   select normalized_name into duplicate_name from (
-    select lower(regexp_replace(trim(name), '\\s+', ' ', 'g')) normalized_name
+    select lower(regexp_replace(trim(name), '[[:space:]]+', ' ', 'g')) normalized_name
     from unnest(coalesce(new.invitee_names, array[]::text[])) name
-    where trim(name) <> '' group by lower(regexp_replace(trim(name), '\\s+', ' ', 'g')) having count(*) > 1
+    where trim(name) <> '' group by lower(regexp_replace(trim(name), '[[:space:]]+', ' ', 'g')) having count(*) > 1
   ) d limit 1;
   if duplicate_name is not null then raise exception 'Duplicate person in this invitation: %', duplicate_name using errcode = '23505'; end if;
-  select lower(regexp_replace(trim(new_name), '\\s+', ' ', 'g')) into duplicate_name
+  select lower(regexp_replace(trim(new_name), '[[:space:]]+', ' ', 'g')) into duplicate_name
   from unnest(coalesce(new.invitee_names, array[]::text[])) new_name
   where trim(new_name) <> '' and exists (
     select 1 from public.invitations existing cross join lateral unnest(existing.invitee_names) old_name
     where existing.wedding_id = new.wedding_id and existing.id is distinct from new.id
-    and lower(regexp_replace(trim(old_name), '\\s+', ' ', 'g')) = lower(regexp_replace(trim(new_name), '\\s+', ' ', 'g'))
+    and lower(regexp_replace(trim(old_name), '[[:space:]]+', ' ', 'g')) = lower(regexp_replace(trim(new_name), '[[:space:]]+', ' ', 'g'))
   ) limit 1;
   if duplicate_name is not null then raise exception 'This person already has an invitation for this wedding: %', duplicate_name using errcode = '23505'; end if;
   return new;
