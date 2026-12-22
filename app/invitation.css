@@ -204,3 +204,193 @@
 .theme-lotus-palace .lotus-gate-button:focus-visible{outline:3px solid #f0dca7;outline-offset:7px}
 @media(max-width:600px){.theme-lotus-palace .lotus-gate-button{width:min(350px,86vw);height:clamp(275px,43vh,390px)}.theme-lotus-palace .lotus-gate-inscription{gap:11px;padding:24px 15px}.theme-lotus-palace .lotus-gate-inscription b{font-size:clamp(19px,5.5vw,25px)}}
 @media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-gate-door,.theme-lotus-palace .lotus-gate-inscription,.theme-lotus-palace .lotus-opening-transition *{transition:none!important}.theme-lotus-palace .lotus-gate-door-left,.theme-lotus-palace .lotus-gate-door-right{transform:none!important}.theme-lotus-palace .lotus-gate-inscription{opacity:1!important}}
+
+
+/* Lotus Palace visual balance pass: ivory, muted rose, sage and emerald. */
+.theme-lotus-palace{
+  --lotus-emerald:#174f49;
+  --lotus-deep:#103b38;
+  --lotus-green:#557b6c;
+  --lotus-gold:#b58d50;
+  --lotus-ivory:#fbf4e8;
+  --lotus-ink:#25443d;
+  --lotus-rose:#ead4cf;
+  background:#fbf4e8;
+  color:var(--lotus-ink);
+}
+.theme-lotus-palace .royal-nav{
+  background:#17443f;
+  border-bottom:1px solid #c8a96d88;
+}
+.theme-lotus-palace .royal-opening{
+  background:radial-gradient(ellipse at 50% 40%,#28685c 0%,#174b45 58%,#103532 100%);
+}
+.theme-lotus-palace .lotus-gate-button{
+  width:min(520px,92vw);
+  height:clamp(370px,58vh,540px);
+  min-height:370px;
+  border-radius:48% 48% 8px 8px;
+  box-shadow:0 28px 55px #082a2580,0 0 0 2px #d5bd7c,0 0 0 9px #d5bd7c24;
+}
+.theme-lotus-palace .lotus-gate-button:before{inset:15px;border-radius:48% 48% 4px 4px}
+.theme-lotus-palace .lotus-gate-door{width:50%;border-radius:48% 48% 2px 2px}
+.theme-lotus-palace .lotus-gate-door-left{left:0}
+.theme-lotus-palace .lotus-gate-door-right{right:0}
+.theme-lotus-palace .lotus-gate-inner-arch{inset:25px 34px 0;border-radius:48% 48% 0 0}
+.theme-lotus-palace .lotus-gate-inscription{gap:clamp(15px,3vh,24px);padding:36px 26px}
+.theme-lotus-palace .lotus-gate-inscription b{font-size:clamp(26px,6vw,38px)}
+.theme-lotus-palace .lotus-gate-seal{width:64px;height:64px;font-size:21px}
+
+/* Countdown becomes a light editorial panel, not another full-green block. */
+.theme-lotus-palace .royal-countdown{
+  background:linear-gradient(135deg,#fff9ef 0%,#f2e5d5 100%);
+  color:#174f49;
+  border-top:1px solid #d5bd8a;
+  border-bottom:1px solid #d5bd8a;
+  padding:34px 18px 30px;
+}
+.theme-lotus-palace .countdown-units strong{color:#174f49}
+.theme-lotus-palace .countdown-units span{color:#9a7950}
+.theme-lotus-palace .countdown-units>i{color:#b58d50}
+.theme-lotus-palace .royal-countdown>p{color:#8a6b60}
+
+/* Hero: warm ivory canvas, emerald typography and a soft sage arch. */
+.theme-lotus-palace .royal-hero{
+  min-height:680px;
+  background:radial-gradient(ellipse at 50% 42%,#fffaf0 0%,#f7eddf 62%,#e9d9c8 100%);
+  color:#174f49;
+}
+.theme-lotus-palace .royal-hero:before,
+.theme-lotus-palace .royal-hero:after{
+  width:min(82vw,510px);
+  height:560px;
+  border:1px solid #b58d5066;
+  border-radius:48% 48% 8px 8px;
+}
+.theme-lotus-palace .royal-hero:after{
+  width:min(90vw,550px);
+  height:600px;
+  border:1px dashed #7c9a8066;
+}
+.theme-lotus-palace .royal-hero .royal-kicker{color:#9a7950}
+.theme-lotus-palace .hero-monogram{
+  border:1px solid #b58d50;
+  color:#174f49;
+  background:#fffaf0;
+  box-shadow:0 0 0 7px #b58d5018,0 0 0 9px #b58d5040;
+}
+.theme-lotus-palace .hero-intro{color:#8a6d62}
+.theme-lotus-palace .royal-hero h1{color:#174f49}
+.theme-lotus-palace .royal-hero h1 em{color:#b58d50}
+.theme-lotus-palace .hero-date{color:#735c55}
+.theme-lotus-palace .hero-address{color:#718477}
+.theme-lotus-palace .hero-ornament{color:#b58d50;opacity:.32}
+
+/* Alternating section surfaces prevent the invitation feeling like one green slab. */
+.theme-lotus-palace .royal-letter{
+  background:linear-gradient(135deg,#ead7d0 0%,#f3e7d8 52%,#e6d4c8 100%);
+  padding:clamp(58px,8vw,96px) 18px;
+}
+.theme-lotus-palace .paper-frame{
+  background:#e7d1a7;
+  border:2px solid #b58d50;
+  border-radius:5px;
+  box-shadow:0 22px 55px #563d3026;
+}
+.theme-lotus-palace .paper-inner{
+  border:1px solid #c4a36b;
+  border-radius:2px;
+  background:radial-gradient(ellipse at 50% 25%,#fffdf6 0%,#fbf2e4 72%,#f0e2cf 100%);
+}
+.theme-lotus-palace .royal-date-section{
+  background:linear-gradient(135deg,#f8f0e5,#ead9d0);
+  color:#25443d;
+  position:relative;
+}
+.theme-lotus-palace .date-panel{
+  border:1px solid #b58d50;
+  outline:1px solid #d6c29b;
+  outline-offset:7px;
+  border-radius:46% 46% 8px 8px;
+  background:linear-gradient(145deg,#fffaf0,#f0e2d0);
+}
+.theme-lotus-palace .date-month,.theme-lotus-palace .date-number{color:#174f49}
+.theme-lotus-palace .date-weekday{color:#826b60}
+.theme-lotus-palace .date-panel-names{color:#76564f;border-color:#d9c4a7}
+.theme-lotus-palace .gold-link{border-color:#b58d50;color:#765a36;border-radius:999px}
+.theme-lotus-palace .royal-events-section{
+  background:linear-gradient(135deg,#e5eee5,#f5efe3 70%);
+}
+.theme-lotus-palace .royal-venue{
+  background:#fffaf0;
+  border:1px solid #c4a36b;
+  border-radius:18px 18px 4px 4px;
+  box-shadow:0 12px 30px #294c3c12;
+}
+.theme-lotus-palace .royal-event{
+  border-color:#c9b99e;
+  border-radius:12px;
+  padding:22px 16px;
+}
+.theme-lotus-palace .royal-event:hover{
+  background:#fffaf0;
+  border-color:#b58d50;
+}
+.theme-lotus-palace .royal-gallery-section{
+  background:linear-gradient(135deg,#fffaf0,#f0e1d2);
+}
+.theme-lotus-palace .royal-gallery figure{
+  border:1px solid #c4a36b;
+  border-radius:16px 16px 4px 4px;
+  background:#fffaf0;
+  overflow:hidden;
+}
+.theme-lotus-palace .royal-gallery img{border-radius:10px 10px 0 0}
+.theme-lotus-palace .royal-dress-section{
+  background:linear-gradient(135deg,#f0ddd8,#f8efe4);
+  color:#25443d;
+}
+.theme-lotus-palace .royal-family-section{
+  background:linear-gradient(135deg,#e6eee5,#f7f0e5);
+  color:#25443d;
+}
+.theme-lotus-palace .family-columns article{
+  border:1px solid #c4a36b;
+  border-radius:18px 18px 5px 5px;
+  background:#fffaf0;
+  box-shadow:0 14px 32px #294c3c12;
+}
+.theme-lotus-palace .family-columns h3{color:#174f49}
+.theme-lotus-palace .royal-rsvp-section{
+  background:radial-gradient(ellipse at top,#356d60 0%,#174b45 60%,#103532 100%);
+  border-top:3px double #c8a96d;
+  border-bottom:3px double #c8a96d;
+}
+.theme-lotus-palace .royal-rsvp-options label{
+  border-radius:14px 14px 4px 4px;
+  background:#fffaf00d;
+}
+.theme-lotus-palace .royal-rsvp-options label.selected{
+  background:#fffaf01c;
+  border-color:#e6cf9a;
+}
+.theme-lotus-palace .royal-field select,
+.theme-lotus-palace .royal-field textarea{border-radius:10px}
+.theme-lotus-palace .royal-submit{
+  border-radius:999px;
+  background:linear-gradient(135deg,#f0d9a6,#c39a5c);
+  color:#25443d;
+}
+.theme-lotus-palace .royal-footer{
+  background:#103532;
+  border-top:1px solid #c8a96d88;
+}
+@media(max-width:650px){
+  .theme-lotus-palace .lotus-gate-button{width:94vw;height:clamp(390px,57vh,500px);min-height:390px}
+  .theme-lotus-palace .lotus-gate-inscription{gap:18px;padding:34px 22px}
+  .theme-lotus-palace .royal-hero{min-height:620px}
+  .theme-lotus-palace .royal-hero:before{height:500px}
+  .theme-lotus-palace .royal-hero:after{height:540px}
+  .theme-lotus-palace .royal-countdown{padding:28px 12px 24px}
+  .theme-lotus-palace .royal-event{padding:18px 12px}
+}
