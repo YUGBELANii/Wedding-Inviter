@@ -9,7 +9,10 @@ A full-stack prototype for personalised wedding invitations and guest management
 - Guest Book: single, couple and family invitations, primary WhatsApp number, invitee names and guest count.
 - Random private invitation links at `/i/[token]`.
 - Invitation preview with wedding details and event schedule.
-- Public RSVP submission (accept/decline, attending count and optional note).\n- Wedding photo gallery displayed on guest invitations (admin adds public HTTPS image URLs).\n- Invitation open counts and last-opened timestamps.\n- Manual delivery status tracking (draft/shared) for WhatsApp handoff.
+- Public RSVP submission (accept/decline, attending count and optional note).
+- Wedding photo gallery displayed on guest invitations (admin adds public HTTPS image URLs).
+- Invitation open counts and last-opened timestamps.
+- Manual delivery status tracking (draft/shared) for WhatsApp handoff.\n- Wedding photo gallery displayed on guest invitations (admin adds public HTTPS image URLs).\n- Invitation open counts and last-opened timestamps.\n- Manual delivery status tracking (draft/shared) for WhatsApp handoff.
 - CSV import in the admin workspace.
 - Copy link and manual WhatsApp share actions.
 - Duplicate invitee-name prevention per wedding at database level.
