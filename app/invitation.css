@@ -476,3 +476,227 @@
   .theme-lotus-palace .royal-family-section,
   .theme-lotus-palace .royal-rsvp-section{padding-left:18px;padding-right:18px}
 }
+
+
+/* Lotus Palace typography + mobile overflow correction */
+.theme-lotus-palace,
+.theme-lotus-palace *{box-sizing:border-box}
+.theme-lotus-palace{width:100%;max-width:100%;overflow-x:clip}
+.theme-lotus-palace p,
+.theme-lotus-palace h1,
+.theme-lotus-palace h2,
+.theme-lotus-palace h3,
+.theme-lotus-palace small,
+.theme-lotus-palace span,
+.theme-lotus-palace a,
+.theme-lotus-palace button{min-width:0}
+.theme-lotus-palace .royal-kicker{
+  max-width:100%;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(8px,1.8vw,10px);
+  line-height:1.65;
+  letter-spacing:clamp(.12em,.32vw,.2em);
+  overflow-wrap:anywhere;
+}
+.theme-lotus-palace .opening-recipient,
+.theme-lotus-palace .opening-whisper,
+.theme-lotus-palace .royal-hero h1,
+.theme-lotus-palace .hero-intro,
+.theme-lotus-palace .hero-date,
+.theme-lotus-palace .royal-date-section h2,
+.theme-lotus-palace .section-heading h2,
+.theme-lotus-palace .royal-gallery-section h2,
+.theme-lotus-palace .royal-rsvp-section h2,
+.theme-lotus-palace .paper-inner h2,
+.theme-lotus-palace .letter-greeting,
+.theme-lotus-palace .letter-copy,
+.theme-lotus-palace .letter-couple,
+.theme-lotus-palace .date-month,
+.theme-lotus-palace .date-weekday,
+.theme-lotus-palace .date-panel-names,
+.theme-lotus-palace .royal-venue h3,
+.theme-lotus-palace .event-main h3,
+.theme-lotus-palace .family-columns h3{
+  font-family:'Playfair Display',Georgia,serif;
+  letter-spacing:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:auto;
+}
+.theme-lotus-palace .royal-hero h1{
+  width:100%;
+  max-width: min(100%, 720px);
+  font-size:clamp(44px,11vw,82px);
+  line-height:1.08;
+  margin:20px auto 14px;
+}
+.theme-lotus-palace .royal-hero h1 em{
+  display:block;
+  line-height:1.35;
+  font-size:clamp(22px,5vw,30px);
+}
+.theme-lotus-palace .royal-hero .royal-kicker{
+  max-width:34rem;
+  margin-inline:auto;
+}
+.theme-lotus-palace .hero-intro,
+.theme-lotus-palace .hero-date,
+.theme-lotus-palace .hero-address{
+  max-width:100%;
+  line-height:1.65;
+  padding-inline:8px;
+  overflow-wrap:anywhere;
+}
+.theme-lotus-palace .royal-countdown{
+  width:calc(100% - 28px);
+  max-width:900px;
+  margin:14px auto;
+  border:1px solid #d8c39c;
+  border-radius:18px;
+  padding:clamp(22px,4vw,34px) clamp(12px,3vw,28px);
+}
+.theme-lotus-palace .countdown-units{
+  width:100%;
+  max-width:590px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  justify-items:center;
+  gap:clamp(5px,2vw,18px);
+}
+.theme-lotus-palace .countdown-units>div{min-width:0;width:100%;justify-items:center}
+.theme-lotus-palace .countdown-units strong{
+  font-size:clamp(23px,6vw,42px);
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.theme-lotus-palace .countdown-units span{
+  font-size:clamp(7px,1.6vw,9px);
+  line-height:1.4;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.theme-lotus-palace .countdown-units>i{font-size:clamp(14px,3vw,21px)}
+.theme-lotus-palace .royal-countdown>p{
+  max-width:100%;
+  margin:4px auto 0;
+  padding:0 8px;
+  text-align:center;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(12px,2.5vw,15px);
+  line-height:1.6;
+  letter-spacing:.04em;
+  text-transform:none;
+  overflow-wrap:normal;
+}
+.theme-lotus-palace .paper-frame,
+.theme-lotus-palace .paper-inner,
+.theme-lotus-palace .date-panel,
+.theme-lotus-palace .royal-venue,
+.theme-lotus-palace .royal-event-list,
+.theme-lotus-palace .royal-gallery,
+.theme-lotus-palace .family-columns,
+.theme-lotus-palace .royal-rsvp-section form{
+  min-width:0;
+  max-width:100%;
+}
+.theme-lotus-palace .paper-inner h2{
+  font-size:clamp(38px,8vw,64px);
+  line-height:1.12;
+}
+.theme-lotus-palace .letter-greeting,
+.theme-lotus-palace .letter-copy,
+.theme-lotus-palace .letter-blessing{
+  max-width:100%;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.theme-lotus-palace .letter-couple{
+  max-width:100%;
+  font-size:clamp(32px,7vw,52px);
+  line-height:1.18;
+}
+.theme-lotus-palace .date-number{
+  font-size:clamp(76px,18vw,100px);
+  line-height:1;
+}
+.theme-lotus-palace .date-month,
+.theme-lotus-palace .date-weekday,
+.theme-lotus-palace .date-panel-names{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  line-height:1.55;
+}
+.theme-lotus-palace .section-heading,
+.theme-lotus-palace .section-heading>p:last-child{
+  width:100%;
+  max-width:620px;
+  overflow-wrap:anywhere;
+  line-height:1.75;
+}
+.theme-lotus-palace .royal-venue{align-items:flex-start}
+.theme-lotus-palace .royal-venue>div:nth-child(2){flex:1;min-width:0}
+.theme-lotus-palace .royal-venue h3,
+.theme-lotus-palace .royal-venue p,
+.theme-lotus-palace .event-main h3,
+.theme-lotus-palace .event-main p,
+.theme-lotus-palace .family-columns p,
+.theme-lotus-palace .family-columns a{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.7;
+}
+.theme-lotus-palace .royal-event{
+  grid-template-columns:clamp(30px,8vw,50px) minmax(0,1fr) 14px;
+  gap:clamp(8px,2.5vw,17px);
+}
+.theme-lotus-palace .royal-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.theme-lotus-palace .royal-gallery figure,
+.theme-lotus-palace .royal-gallery img{min-width:0;max-width:100%}
+.theme-lotus-palace .family-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.theme-lotus-palace .family-columns article{min-width:0;overflow-wrap:anywhere}
+.theme-lotus-palace .royal-rsvp-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.theme-lotus-palace .royal-rsvp-options label{min-width:0;overflow-wrap:anywhere}
+.theme-lotus-palace .royal-field select,
+.theme-lotus-palace .royal-field textarea,
+.theme-lotus-palace .royal-submit{max-width:100%;min-width:0}
+.theme-lotus-palace .royal-nav{min-width:0}
+.theme-lotus-palace .royal-brand{white-space:nowrap}
+.theme-lotus-palace .nav-actions{min-width:0;gap:clamp(6px,2vw,13px)}
+@media(max-width:600px){
+  .theme-lotus-palace .royal-countdown{width:calc(100% - 32px);margin:12px auto;padding:22px 10px;border-radius:16px}
+  .theme-lotus-palace .countdown-units{gap:4px}
+  .theme-lotus-palace .countdown-units>div{gap:5px}
+  .theme-lotus-palace .countdown-units strong{font-size:clamp(22px,6.4vw,31px)}
+  .theme-lotus-palace .countdown-units span{font-size:7px;letter-spacing:.08em}
+  .theme-lotus-palace .royal-countdown>p{font-size:13px;line-height:1.65;max-width:26rem}
+  .theme-lotus-palace .royal-hero{padding-left:20px;padding-right:20px}
+  .theme-lotus-palace .royal-hero .royal-kicker{max-width:calc(100% - 12px);letter-spacing:.14em}
+  .theme-lotus-palace .royal-hero h1{font-size:clamp(43px,12vw,64px)}
+  .theme-lotus-palace .royal-letter{padding-left:12px;padding-right:12px}
+  .theme-lotus-palace .paper-inner{padding-left:20px;padding-right:20px}
+  .theme-lotus-palace .royal-date-section,
+  .theme-lotus-palace .royal-events-section,
+  .theme-lotus-palace .royal-gallery-section,
+  .theme-lotus-palace .royal-dress-section,
+  .theme-lotus-palace .royal-family-section,
+  .theme-lotus-palace .royal-rsvp-section{padding-left:16px;padding-right:16px}
+  .theme-lotus-palace .royal-venue{gap:10px;padding:18px 12px}
+  .theme-lotus-palace .royal-venue h3{font-size:clamp(18px,5vw,22px)}
+  .theme-lotus-palace .event-main h3{font-size:clamp(19px,5.5vw,25px)}
+  .theme-lotus-palace .family-columns{grid-template-columns:minmax(0,1fr)}
+  .theme-lotus-palace .royal-gallery{gap:8px}
+  .theme-lotus-palace .royal-gallery figcaption{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+  .theme-lotus-palace .royal-rsvp-options b{font-size:clamp(11px,3.5vw,14px)}
+}
+@media(max-width:360px){
+  .theme-lotus-palace .countdown-units{gap:2px}
+  .theme-lotus-palace .countdown-units strong{font-size:21px}
+  .theme-lotus-palace .countdown-units span{font-size:6px;letter-spacing:.04em}
+  .theme-lotus-palace .royal-nav{padding-inline:10px}
+  .theme-lotus-palace .music-control{padding:7px;font-size:6px}
+  .theme-lotus-palace .royal-menu-button{font-size:6px}
+  .theme-lotus-palace .royal-gallery{grid-template-columns:minmax(0,1fr)}
+}
