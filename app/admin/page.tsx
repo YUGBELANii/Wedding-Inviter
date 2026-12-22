@@ -83,7 +83,8 @@ export default function AdminPage() {
 function ThemeStudio({wedding,saving,onSelect}:{wedding:Wedding; saving:boolean; onSelect:(themeKey:string)=>void}){
   const themes=[
     {key:"royal-burgundy",name:"Royal Burgundy",description:"A timeless invitation with deep wine tones, warm ivory paper and delicate gold detailing.",preview:"royal"},
-    {key:"grand-indian",name:"Grand Indian Celebration",description:"A festive Indian palette with rich reds, marigold gold, ornamental borders and layered warmth.",preview:"grand"}
+    {key:"grand-indian",name:"Grand Indian Celebration",description:"A festive Indian palette with rich reds, marigold gold, ornamental borders and layered warmth.",preview:"grand"},
+    {key:"lotus-palace",name:"The Lotus Palace",description:"A serene emerald palace entrance, antique-gold detailing, ivory typography and lotus-inspired accents with graceful motion.",preview:"lotus"}
   ];
   return <section className="theme-studio">
     <div className="page-heading"><div><p className="eyebrow">MAKE IT YOURS</p><h2>Theme studio</h2><p>Choose the visual style guests will see when they open their invitation.</p></div></div>

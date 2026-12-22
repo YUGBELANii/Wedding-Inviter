@@ -8,3 +8,97 @@
 /* Theme Studio and Grand Indian Celebration */
 .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}.theme-card{overflow:hidden;background:#fff;border:1px solid #e6d9ca}.theme-card-active{border-color:#9b784e;box-shadow:0 0 0 2px #9b784e22}.theme-preview{min-height:290px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.preview-royal{background:radial-gradient(ellipse at center,#fff8eb,#ead9c4);color:#4c1728;border:12px solid #4c1728;outline:1px solid #c5a46d;outline-offset:-17px}.preview-grand{background:radial-gradient(ellipse at center,#fff0d6 0%,#f3d7a7 48%,#a52e3c 100%);color:#64202c;border:12px double #a87536;outline:1px solid #fff0d6;outline-offset:-19px}.preview-top,.preview-bottom{font-size:7px;letter-spacing:1.8px}.preview-mandala{font-size:67px;line-height:1.2;color:#b57b39;text-shadow:0 2px #fff8e9}.preview-grand .preview-mandala{color:#8d2438;text-shadow:0 2px #f6d89b}.theme-preview strong{display:grid;gap:5px;font:clamp(24px,3vw,36px)/1.05 'Playfair Display',serif}.theme-preview strong i{font-size:13px;font-weight:400;color:#b57b39}.preview-bottom{margin-top:20px}.theme-card-copy{padding:20px;display:grid;gap:14px}.theme-card-copy h3{font:22px 'Playfair Display',serif;color:#4c1728;margin:0}.theme-card-copy p{font-size:11px;line-height:1.7;color:#84736b;margin:7px 0 0}.theme-active-label{font-size:8px;letter-spacing:1.5px;color:#87643e}.theme-card-copy .primary-cta{justify-self:start}.theme-studio-note{font-size:10px;color:#8b7a6e;margin-top:20px}
 .theme-grand-indian{--wine:#762238;--wine2:#a12d43;--gold:#bd873c;--gold-light:#f1d49b;--paper:#fff0d9;--ink:#49212a}.theme-grand-indian .royal-opening{background:radial-gradient(ellipse at 50% 42%,#a83c4d 0%,#762238 53%,#3a1021 100%)}.theme-grand-indian .royal-opening:before,.theme-grand-indian .royal-opening:after{inset:12px;border:3px double #e3bd75}.theme-grand-indian .royal-opening:after{inset:23px;border-width:1px;border-style:dashed}.theme-grand-indian .envelope-back{background:linear-gradient(135deg,#d19a4e,#9e3445 55%,#682039)}.theme-grand-indian .envelope-front{background:linear-gradient(145deg,#b74650,#762238)}.theme-grand-indian .envelope-flap{background:linear-gradient(145deg,#e0ad62,#a43a4b)}.theme-grand-indian .wax-seal{background:radial-gradient(circle at 35% 30%,#f4d99b,#b66c37 65%,#702039);color:#fff3d7}.theme-grand-indian .royal-nav{background:#57182c;border-bottom:2px solid #d7a653}.theme-grand-indian .royal-hero{background:radial-gradient(ellipse at center,#fff6e5 0%,#f4d9ad 64%,#e6b978 100%)}.theme-grand-indian .royal-hero:before,.theme-grand-indian .royal-hero:after{border-color:#a12d4355;border-radius:42%;transform:translate(-50%,-50%) rotate(45deg)}.theme-grand-indian .royal-hero:after{width:390px;height:390px;border-style:double;border-width:3px}.theme-grand-indian .hero-monogram{border:2px double #a12d43;box-shadow:0 0 0 6px #bd873c22,0 0 0 8px #bd873c66}.theme-grand-indian .royal-letter{background:repeating-linear-gradient(45deg,#762238,#762238 12px,#842b40 12px,#842b40 24px)}.theme-grand-indian .paper-frame{background:#f3d49c;border:3px double #9b6230;box-shadow:0 25px 65px #35101e77}.theme-grand-indian .paper-inner{border:2px solid #b77d3c;background:radial-gradient(ellipse at center,#fff9ed,#f5dfb9)}.theme-grand-indian .paper-floral{color:#a12d43;opacity:.3}.theme-grand-indian .royal-date-section{background:linear-gradient(135deg,#fff2dc,#f1d7ac)}.theme-grand-indian .date-panel{border:2px double #a12d43;outline:1px solid #bd873c;background:linear-gradient(145deg,#fff8e9,#f2d8ad)}.theme-grand-indian .royal-events-section{background:#f1dfc5}.theme-grand-indian .royal-venue{border:1px solid #bd873c;background:#fff8e9}.theme-grand-indian .royal-gallery-section{background:#fff4e3}.theme-grand-indian .royal-gallery figure{border:2px solid #bd873c;background:#fff8e9}.theme-grand-indian .royal-rsvp-section{background:radial-gradient(ellipse at top,#a83d4e,#762238 68%,#461426)}.theme-grand-indian .royal-rsvp-section .royal-submit{background:linear-gradient(135deg,#f1d49b,#c58b43);border-color:#f7dfad}.theme-grand-indian .royal-footer{background:#35101e;border-top:3px double #bd873c}@media(max-width:700px){.theme-grid{grid-template-columns:1fr}.theme-preview{min-height:255px}}
+
+
+.preview-lotus{background:radial-gradient(ellipse at 50% 38%,#1b665b,#0b3938 72%,#092625);color:#f6edda;border:10px double #c7a96c;outline:1px solid #e6d6a5;outline-offset:-17px}.preview-lotus:before{content:"";position:absolute;inset:23px 28%;border:1px solid #d7bd7d;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:0 0 0 7px #c7a96c22,0 0 45px #e8d49b22}.preview-lotus .preview-mandala{color:#e6c987;text-shadow:0 0 20px #e8d49b66}
+
+
+/* The Lotus Palace — inspired by the supplied palace/lotus reference, rebuilt with calmer hierarchy. */
+.theme-lotus-palace{--lotus-emerald:#0e4945;--lotus-deep:#082d2d;--lotus-green:#1c6a5d;--lotus-gold:#c7a96c;--lotus-ivory:#f7f0df;--lotus-ink:#203c37;--lotus-pink:#c98288;background:var(--lotus-ivory);color:var(--lotus-ink);font-family:'DM Sans',sans-serif}
+.theme-lotus-palace .royal-kicker{color:#a1844d;letter-spacing:2.1px}
+.theme-lotus-palace .royal-opening{isolation:isolate;min-height:100svh;padding:65px 22px 45px;background:radial-gradient(ellipse at 50% 35%,#23685c 0%,#10453f 48%,#082b2b 100%);color:var(--lotus-ivory)}
+.theme-lotus-palace .royal-opening:before{inset:14px;border:1px solid #d6bd7d;outline:1px solid #d6bd7d55;outline-offset:6px;border-radius:46% 46% 2px 2px}
+.theme-lotus-palace .royal-opening:after{inset:24px;border:1px solid #d6bd7d55;border-radius:43% 43% 2px 2px;opacity:.65}
+.theme-lotus-palace .royal-opening:before,.theme-lotus-palace .royal-opening:after{content:"";position:absolute;pointer-events:none}
+.theme-lotus-palace .opening-stars{top:7%;color:#e7d39b;animation:lotus-glimmer 5s ease-in-out infinite}
+.theme-lotus-palace .opening-copy{margin-bottom:27px;animation:lotus-rise .9s both}
+.theme-lotus-palace .opening-copy .royal-kicker{color:#dfce9d}
+.theme-lotus-palace .opening-recipient{font-size:clamp(24px,5vw,32px);color:#fff8e9}
+.theme-lotus-palace .opening-whisper{color:#c9d9c9}
+.theme-lotus-palace .envelope-button{width:min(340px,82vw);height:235px;animation:lotus-float 5s ease-in-out infinite;filter:drop-shadow(0 25px 28px #031b1b99)}
+.theme-lotus-palace .envelope-back{background:linear-gradient(145deg,#d4b879,#1b675b 42%,#0b3836);border:1px solid #e4d19b}
+.theme-lotus-palace .envelope-letter{background:linear-gradient(145deg,#fffaf0,#eee3c8);border-color:#d3b879;color:#174740}
+.theme-lotus-palace .envelope-letter small{color:#9a7b43}
+.theme-lotus-palace .envelope-letter b{font-size:clamp(18px,5vw,24px)}
+.theme-lotus-palace .envelope-front{background:linear-gradient(145deg,#267568,#0b3c39);border-color:#d8bf82}
+.theme-lotus-palace .envelope-flap{background:linear-gradient(145deg,#398879,#105047);border-bottom:1px solid #d8bf82}
+.theme-lotus-palace .wax-seal{background:radial-gradient(circle at 35% 30%,#f1dba0,#b78b48 62%,#6b4a25);border-color:#f0dca7;color:#123c37}
+.theme-lotus-palace .opening-hint{color:#e7d39b}
+.theme-lotus-palace .music-control{border-color:#c7a96c99;color:#f5ecd9;border-radius:999px;padding:10px 14px}
+.theme-lotus-palace .opening-footer{color:#c8c4a9}
+.theme-lotus-palace .royal-nav{background:#0b3937;color:#f7f0df;border-bottom:1px solid #c7a96c;backdrop-filter:blur(12px)}
+.theme-lotus-palace .royal-brand{color:#f7f0df}
+.theme-lotus-palace .royal-nav>span{color:#d4c18c}
+.theme-lotus-palace .royal-menu{background:#f8f2e4;color:#174740;border-color:#c7a96c}
+.theme-lotus-palace .royal-hero{min-height:690px;background:radial-gradient(ellipse at 50% 45%,#1c655a 0%,#10453f 58%,#092d2d 100%);color:#f8f1df}
+.theme-lotus-palace .royal-hero:before{width:min(440px,85vw);height:560px;border:1px solid #d6bd7d88;border-radius:48% 48% 5px 5px;box-shadow:0 0 0 9px #d6bd7d12,0 0 0 10px #d6bd7d33}
+.theme-lotus-palace .royal-hero:after{width:min(400px,78vw);height:520px;border:1px solid #d6bd7d44;border-radius:48% 48% 5px 5px}
+.theme-lotus-palace .royal-hero .royal-kicker{color:#dfcd98}
+.theme-lotus-palace .hero-ornament{color:#e4cf96;opacity:.16}
+.theme-lotus-palace .hero-monogram{border:1px solid #d9c184;color:#f7efdc;box-shadow:0 0 0 7px #d9c18418,0 0 0 8px #d9c18455}
+.theme-lotus-palace .hero-intro,.theme-lotus-palace .hero-date{color:#e1d9c2}
+.theme-lotus-palace .royal-hero h1{color:#fff8e9;text-shadow:0 3px 25px #001d1d88}
+.theme-lotus-palace .royal-hero h1 em{color:#e1c987}
+.theme-lotus-palace .hero-address{color:#c5d3c3}
+.theme-lotus-palace .scroll-cue{color:#e2d2a5}
+.theme-lotus-palace .scroll-cue span{color:#f3e4b7}
+.theme-lotus-palace .royal-letter{background:radial-gradient(ellipse at center,#1d6258,#0b3937 72%);padding:75px 18px}
+.theme-lotus-palace .paper-frame{background:#d2b879;border:1px solid #d8c28e;box-shadow:0 22px 55px #041e1d66}
+.theme-lotus-palace .paper-inner{background:linear-gradient(145deg,#fffaf0,#f0e7d2);border:1px solid #ad925b;color:#29443d}
+.theme-lotus-palace .paper-floral{color:#1b6a5c;opacity:.17}
+.theme-lotus-palace .letter-greeting{color:#46736a}
+.theme-lotus-palace .paper-inner h2{color:#174740}
+.theme-lotus-palace .paper-inner h2 em{color:#a77b42}
+.theme-lotus-palace .letter-copy{color:#5d6c60}
+.theme-lotus-palace .letter-couple{color:#174740}
+.theme-lotus-palace .royal-date-section{background:#f7f0df}
+.theme-lotus-palace .royal-date-section h2,.theme-lotus-palace .section-heading h2,.theme-lotus-palace .royal-gallery-section h2,.theme-lotus-palace .royal-rsvp-section h2{color:#174740}
+.theme-lotus-palace .royal-date-section h2 em,.theme-lotus-palace .section-heading h2 em,.theme-lotus-palace .royal-gallery-section h2 em{color:#a77b42}
+.theme-lotus-palace .date-panel{background:linear-gradient(145deg,#fffaf0,#eee4ce);border:1px solid #b99a5d;outline-color:#d9c48f}
+.theme-lotus-palace .date-month,.theme-lotus-palace .date-number{color:#145047}
+.theme-lotus-palace .date-weekday,.theme-lotus-palace .date-panel-names{color:#5b6d5f}
+.theme-lotus-palace .gold-link{border-color:#b99a5d;color:#22574e;border-radius:999px;padding:13px 20px}
+.theme-lotus-palace .royal-events-section{background:#e9eee4}
+.theme-lotus-palace .section-heading>p:last-child{color:#60746a}
+.theme-lotus-palace .royal-venue{background:#fffaf0;border:1px solid #d5c69f;border-radius:4px;box-shadow:0 12px 35px #163e3510}
+.theme-lotus-palace .venue-icon{border-color:#c4a66b;color:#1a5b51}
+.theme-lotus-palace .royal-venue h3,.theme-lotus-palace .event-main h3{color:#174740}
+.theme-lotus-palace .royal-venue p,.theme-lotus-palace .event-main p{color:#61746a}
+.theme-lotus-palace .royal-event{border-color:#cbd7c8}
+.theme-lotus-palace .event-number,.theme-lotus-palace .event-star{color:#a77b42}
+.theme-lotus-palace .event-main .event-time{color:#28685d}
+.theme-lotus-palace .royal-gallery-section{background:#fffaf0}
+.theme-lotus-palace .royal-gallery figure{background:#fff;border:1px solid #d7c69d;box-shadow:0 10px 24px #183e3512}
+.theme-lotus-palace .royal-gallery figcaption{color:#627269}
+.theme-lotus-palace .royal-rsvp-section{background:radial-gradient(ellipse at top,#1b6559,#0b3937 72%,#072827);color:#f7f0df}
+.theme-lotus-palace .royal-rsvp-section .royal-kicker{color:#e2cc92}
+.theme-lotus-palace .royal-rsvp-section h2{color:#fff8e9}
+.theme-lotus-palace .royal-rsvp-section h2 em{color:#e3c987}
+.theme-lotus-palace .rsvp-intro,.theme-lotus-palace .rsvp-signoff{color:#d2dfd2}
+.theme-lotus-palace .royal-rsvp-options label{background:#f8f1df0d;border-color:#c7a96c77}
+.theme-lotus-palace .royal-rsvp-options label.selected{background:#f8f1df19;border-color:#e2c987}
+.theme-lotus-palace .royal-rsvp-options small{color:#d6dfd4}
+.theme-lotus-palace .royal-field{color:#e7d8ad}
+.theme-lotus-palace .royal-field select,.theme-lotus-palace .royal-field textarea{border-color:#c8ae77;border-radius:3px}
+.theme-lotus-palace .royal-submit{background:linear-gradient(110deg,#ead7a2,#c4a260);border:1px solid #f5e6bc;color:#153f39;border-radius:3px;min-height:50px;transition:transform .2s,box-shadow .2s}
+.theme-lotus-palace .royal-submit:hover{transform:translateY(-2px);box-shadow:0 8px 22px #031e1d55}
+.theme-lotus-palace .royal-footer{background:#082d2d;border-top:1px solid #c7a96c;color:#e9dfc4}
+.theme-lotus-palace .footer-monogram{color:#f7efdc}
+.theme-lotus-palace .lotus-visible{animation:lotus-rise .75s cubic-bezier(.2,.7,.2,1) both}
+.theme-lotus-palace .royal-letter,.theme-lotus-palace .royal-date-section,.theme-lotus-palace .royal-events-section,.theme-lotus-palace .royal-gallery-section,.theme-lotus-palace .royal-rsvp-section{opacity:0;transform:translateY(18px)}
+.theme-lotus-palace .royal-letter.lotus-visible,.theme-lotus-palace .royal-date-section.lotus-visible,.theme-lotus-palace .royal-events-section.lotus-visible,.theme-lotus-palace .royal-gallery-section.lotus-visible,.theme-lotus-palace .royal-rsvp-section.lotus-visible{opacity:1;transform:none}
+@keyframes lotus-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lotus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lotus-glimmer{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:650px){.theme-lotus-palace .royal-hero{min-height:610px;padding:72px 18px}.theme-lotus-palace .royal-nav>span{display:none}.theme-lotus-palace .royal-letter{padding:55px 14px}.theme-lotus-palace .paper-inner{min-height:540px}.theme-lotus-palace .royal-rsvp-section{padding:76px 18px}}
+@media(prefers-reduced-motion:reduce){.theme-lotus-palace *,.theme-lotus-palace *:before,.theme-lotus-palace *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.theme-lotus-palace .royal-letter,.theme-lotus-palace .royal-date-section,.theme-lotus-palace .royal-events-section,.theme-lotus-palace .royal-gallery-section,.theme-lotus-palace .royal-rsvp-section{opacity:1;transform:none}}
