@@ -170,3 +170,13 @@
 .theme-lotus-palace .family-columns p{white-space:pre-line;line-height:1.75;color:#52675d}
 .theme-lotus-palace .family-columns a{display:inline-block;margin-top:12px;color:#8a6d36;font-size:10px;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid #b99d68;padding-bottom:5px}
 @media(max-width:600px){.theme-lotus-palace .royal-countdown{padding:18px 10px}.theme-lotus-palace .countdown-units{gap:10px}.theme-lotus-palace .countdown-units>div{min-width:36px}.theme-lotus-palace .countdown-units strong{font-size:27px}.theme-lotus-palace .countdown-units span{font-size:8px;letter-spacing:.1em}.theme-lotus-palace .family-columns{grid-template-columns:1fr}}
+
+
+/* Final Lotus Palace entrance layering: the envelope sits on the closed palace doors. */
+.theme-lotus-palace .lotus-palace-doors{z-index:3;opacity:1;visibility:visible;transition:opacity .12s ease;pointer-events:none}
+.theme-lotus-palace .lotus-palace-doors span{will-change:auto}
+.theme-lotus-palace .envelope-button{position:relative;z-index:6}
+.theme-lotus-palace .opening-copy,.theme-lotus-palace .opening-hint,.theme-lotus-palace .opening-music,.theme-lotus-palace .opening-footer,.theme-lotus-palace .opening-stars{z-index:6}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors{opacity:1;visibility:visible}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors span{will-change:transform}
+@media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-palace-doors{opacity:1!important;visibility:visible!important}.theme-lotus-palace .lotus-palace-doors span{transform:none!important}}
