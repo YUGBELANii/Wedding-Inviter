@@ -180,3 +180,27 @@
 .theme-lotus-palace .lotus-opening-transition .lotus-palace-doors{opacity:1;visibility:visible}
 .theme-lotus-palace .lotus-opening-transition .lotus-palace-doors span{will-change:transform}
 @media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-palace-doors{opacity:1!important;visibility:visible!important}.theme-lotus-palace .lotus-palace-doors span{transform:none!important}}
+
+
+/* Lotus Palace: one unified gate invitation. No separate envelope layer. */
+.theme-lotus-palace .lotus-palace-doors{display:none!important}
+.theme-lotus-palace .lotus-gate-button{position:relative;isolation:isolate;display:block;width:min(390px,84vw);height:clamp(285px,47vh,430px);min-height:285px;margin:0 auto;border:0;padding:0;overflow:hidden;perspective:1400px;background:radial-gradient(ellipse at 50% 42%,#1d6659 0%,#0c3d38 72%,#062a2a 100%);color:#f8f0d9;box-shadow:0 26px 45px #031b1b88,0 0 0 1px #d5bd7c,0 0 0 7px #d5bd7c22;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.theme-lotus-palace .lotus-gate-button:before{content:"";position:absolute;z-index:1;inset:12px;border:1px solid #d8c58e;border-radius:48% 48% 2px 2px;pointer-events:none}
+.theme-lotus-palace .lotus-gate-door{position:absolute;z-index:2;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#062b2a,#14574d 48%,#0a3935);border:1px solid #c7a96c;box-shadow:inset 0 0 0 7px #c7a96c20,inset 0 0 28px #021b1b99;transition:transform 1.35s cubic-bezier(.72,0,.2,1);backface-visibility:hidden}
+.theme-lotus-palace .lotus-gate-door:after{content:"";position:absolute;inset:12% 10%;border:1px solid #d8c58e88;border-radius:48% 48% 2px 2px;box-shadow:inset 0 0 0 6px #d8c58e10}
+.theme-lotus-palace .lotus-gate-door-left{left:0;transform-origin:left center}
+.theme-lotus-palace .lotus-gate-door-right{right:0;transform-origin:right center}
+.theme-lotus-palace .lotus-gate-inner-arch{position:absolute;z-index:1;inset:18px 25px 0;border:1px solid #d8c58e55;border-radius:48% 48% 0 0;pointer-events:none}
+.theme-lotus-palace .lotus-gate-inscription{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:28px 20px;color:#f8f0d9;text-shadow:0 2px 8px #001b19}
+.theme-lotus-palace .lotus-gate-inscription small{font-size:8px;letter-spacing:.22em;color:#e4d19b}
+.theme-lotus-palace .lotus-gate-inscription b{font:clamp(21px,5.2vw,30px) Georgia,serif;font-weight:400;max-width:100%;overflow-wrap:anywhere}
+.theme-lotus-palace .lotus-gate-inscription b i,.theme-lotus-palace .lotus-gate-seal i{font-size:.65em;color:#e3c987;font-style:normal}
+.theme-lotus-palace .lotus-gate-inscription em{font-style:normal;color:#e3c987}
+.theme-lotus-palace .lotus-gate-seal{display:grid;place-content:center;width:54px;height:54px;border-radius:50%;border:2px solid #e7d39b;background:radial-gradient(circle at 35% 30%,#e7d39b,#a47a3c 65%,#63451f);box-shadow:0 4px 14px #001b19aa;color:#123c37;font:18px Georgia,serif;text-shadow:none}
+.theme-lotus-palace .lotus-opening-transition .lotus-gate-door-left{transform:rotateY(-108deg)}
+.theme-lotus-palace .lotus-opening-transition .lotus-gate-door-right{transform:rotateY(108deg)}
+.theme-lotus-palace .lotus-opening-transition .lotus-gate-inscription{opacity:0;transition:opacity .25s ease}
+.theme-lotus-palace .lotus-opening-transition .opening-copy,.theme-lotus-palace .lotus-opening-transition .opening-hint,.theme-lotus-palace .lotus-opening-transition .opening-music,.theme-lotus-palace .lotus-opening-transition .opening-footer,.theme-lotus-palace .lotus-opening-transition .opening-stars{opacity:0;transition:opacity .35s ease}
+.theme-lotus-palace .lotus-gate-button:focus-visible{outline:3px solid #f0dca7;outline-offset:7px}
+@media(max-width:600px){.theme-lotus-palace .lotus-gate-button{width:min(350px,86vw);height:clamp(275px,43vh,390px)}.theme-lotus-palace .lotus-gate-inscription{gap:11px;padding:24px 15px}.theme-lotus-palace .lotus-gate-inscription b{font-size:clamp(19px,5.5vw,25px)}}
+@media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-gate-door,.theme-lotus-palace .lotus-gate-inscription,.theme-lotus-palace .lotus-opening-transition *{transition:none!important}.theme-lotus-palace .lotus-gate-door-left,.theme-lotus-palace .lotus-gate-door-right{transform:none!important}.theme-lotus-palace .lotus-gate-inscription{opacity:1!important}}
