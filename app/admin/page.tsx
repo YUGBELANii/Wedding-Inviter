@@ -25,7 +25,10 @@ export default function AdminPage() {
   const [eventTitle,setEventTitle]=useState(""),[eventDate,setEventDate]=useState(""),[eventVenue,setEventVenue]=useState(""),[eventDescription,setEventDescription]=useState(""),[imageUrl,setImageUrl]=useState(""),[imageCaption,setImageCaption]=useState("");
   const [search,setSearch]=useState("");
   const [uploading,setUploading]=useState(false);
-  const [themeSaving,setThemeSaving]=useState(false);\n  const [dressEnabled,setDressEnabled]=useState(false),[dressTitle,setDressTitle]=useState("Dress code"),[dressDescription,setDressDescription]=useState(""),[dressPalette,setDressPalette]=useState("");\n  const [groomFamilyName,setGroomFamilyName]=useState(""),[groomFamilyDetails,setGroomFamilyDetails]=useState(""),[groomFamilyPhone,setGroomFamilyPhone]=useState(""),[groomPhonePublic,setGroomPhonePublic]=useState(false);\n  const [brideFamilyName,setBrideFamilyName]=useState(""),[brideFamilyDetails,setBrideFamilyDetails]=useState(""),[brideFamilyPhone,setBrideFamilyPhone]=useState(""),[bridePhonePublic,setBridePhonePublic]=useState(false);
+  const [themeSaving,setThemeSaving]=useState(false);
+  const [dressEnabled,setDressEnabled]=useState(false),[dressTitle,setDressTitle]=useState("Dress code"),[dressDescription,setDressDescription]=useState(""),[dressPalette,setDressPalette]=useState("");
+  const [groomFamilyName,setGroomFamilyName]=useState(""),[groomFamilyDetails,setGroomFamilyDetails]=useState(""),[groomFamilyPhone,setGroomFamilyPhone]=useState(""),[groomPhonePublic,setGroomPhonePublic]=useState(false);
+  const [brideFamilyName,setBrideFamilyName]=useState(""),[brideFamilyDetails,setBrideFamilyDetails]=useState(""),[brideFamilyPhone,setBrideFamilyPhone]=useState(""),[bridePhonePublic,setBridePhonePublic]=useState(false);
 
   async function refresh(uid:string) {
     if(!supabase)return;
