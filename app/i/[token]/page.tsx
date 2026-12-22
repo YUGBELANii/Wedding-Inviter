@@ -5,7 +5,8 @@ import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type EventItem={title:string;starts_at:string|null;venue_name:string|null;description:string|null};
-type GalleryItem={image_url:string;caption:string|null};\ntype Invitation={recipient_label:string;invitee_names:string[];group_type:string;guest_count:number;rsvp_status:string;rsvp_guest_count:number|null;rsvp_note:string|null;partner_one:string;partner_two:string;wedding_date:string|null;venue_name:string|null;venue_address:string|null;welcome_note:string|null;events:EventItem[];gallery:GalleryItem[]};
+type GalleryItem={image_url:string;caption:string|null};
+type Invitation={recipient_label:string;invitee_names:string[];group_type:string;guest_count:number;rsvp_status:string;rsvp_guest_count:number|null;rsvp_note:string|null;partner_one:string;partner_two:string;wedding_date:string|null;venue_name:string|null;venue_address:string|null;welcome_note:string|null;events:EventItem[];gallery:GalleryItem[]};
 export default function InvitePage(){
  const {token}=useParams<{token:string}>();const [item,setItem]=useState<Invitation|null>(null),[loading,setLoading]=useState(true),[response,setResponse]=useState("accepted"),[attending,setAttending]=useState("1"),[note,setNote]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  useEffect(()=>{if(!supabase)return;supabase.rpc("get_public_invitation",{invitation_token:token}).then(({data,error})=>{if(!error&&data?.[0]){setItem(data[0]);setAttending(String(data[0].rsvp_guest_count??data[0].guest_count));setResponse(data[0].rsvp_status==="declined"?"declined":"accepted");setNote(data[0].rsvp_note||"");}setLoading(false);});},[token]);
