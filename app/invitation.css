@@ -133,3 +133,19 @@
 @keyframes lotus-seal-glow{0%,100%{box-shadow:0 0 0 7px #d9c18418,0 0 0 8px #d9c18455}50%{box-shadow:0 0 0 10px #d9c18412,0 0 28px #e2c98755}}
 @keyframes lotus-ornament-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-palace-doors span,.theme-lotus-palace .lotus-opening-transition *,.theme-lotus-palace .lotus-petal-field span{animation:none!important;transition:none!important}.theme-lotus-palace .lotus-palace-doors{display:none}.theme-lotus-palace .lotus-petal-field{display:none}}
+
+/* Mobile frame and entrance layering correction */
+.theme-lotus-palace .royal-opening{min-height:100svh;min-height:100dvh;box-sizing:border-box;padding-top:max(58px,env(safe-area-inset-top));padding-bottom:max(42px,env(safe-area-inset-bottom));}
+.theme-lotus-palace .lotus-palace-doors{z-index:4;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s;contain:layout paint;overflow:hidden}
+.theme-lotus-palace .lotus-palace-doors span{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);will-change:auto}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors{opacity:1;visibility:visible;transition:opacity .12s ease,visibility 0s}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors span{will-change:transform}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors span:first-child{transform:translateZ(0) rotateY(-105deg)}
+.theme-lotus-palace .lotus-opening-transition .lotus-palace-doors span:last-child{transform:translateZ(0) rotateY(105deg)}
+.theme-lotus-palace .lotus-petal-field{z-index:6}
+.theme-lotus-palace .lotus-petal-field span{animation-play-state:paused}
+.theme-lotus-palace .lotus-opening-transition .lotus-petal-field span{animation-play-state:running}
+.theme-lotus-palace .envelope-button{z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.theme-lotus-palace .opening-copy,.theme-lotus-palace .opening-hint,.theme-lotus-palace .opening-music,.theme-lotus-palace .opening-footer,.theme-lotus-palace .opening-stars{z-index:2}
+@media(max-width:600px){.theme-lotus-palace .lotus-palace-doors span{border-width:1px;box-shadow:inset 0 0 0 5px #c7a96c18,inset 0 0 18px #021b1b66}.theme-lotus-palace .lotus-palace-doors span:after{top:10%;bottom:10%;left:9%;right:9%;box-shadow:inset 0 0 0 4px #d8c58e0d}.theme-lotus-palace .royal-opening{padding-left:18px;padding-right:18px}.theme-lotus-palace .lotus-petal-field span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.theme-lotus-palace .lotus-palace-doors{opacity:0!important;visibility:hidden!important}}
