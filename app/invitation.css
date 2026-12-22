@@ -394,3 +394,85 @@
   .theme-lotus-palace .royal-countdown{padding:28px 12px 24px}
   .theme-lotus-palace .royal-event{padding:18px 12px}
 }
+
+
+/* Lotus Palace finishing pass: breathable gutters, calmer framing, lighter scrolling. */
+.theme-lotus-palace .royal-invitation{overflow:clip;background:#fbf4e8}
+.theme-lotus-palace .royal-countdown,
+.theme-lotus-palace .royal-hero,
+.theme-lotus-palace .royal-letter,
+.theme-lotus-palace .royal-date-section,
+.theme-lotus-palace .royal-events-section,
+.theme-lotus-palace .royal-gallery-section,
+.theme-lotus-palace .royal-dress-section,
+.theme-lotus-palace .royal-family-section,
+.theme-lotus-palace .royal-rsvp-section{
+  margin:12px 14px;
+  border-radius:20px;
+  overflow:hidden;
+}
+.theme-lotus-palace .royal-countdown{padding:30px 18px 27px}
+.theme-lotus-palace .royal-hero{padding-left:clamp(24px,6vw,70px);padding-right:clamp(24px,6vw,70px)}
+.theme-lotus-palace .royal-letter{padding:clamp(48px,7vw,76px) clamp(14px,3vw,26px)}
+.theme-lotus-palace .paper-frame{width:min(100%,650px);box-sizing:border-box;padding:clamp(7px,1.5vw,12px)}
+.theme-lotus-palace .paper-inner{padding-left:clamp(22px,6vw,75px);padding-right:clamp(22px,6vw,75px)}
+.theme-lotus-palace .royal-date-section,
+.theme-lotus-palace .royal-events-section,
+.theme-lotus-palace .royal-gallery-section,
+.theme-lotus-palace .royal-dress-section,
+.theme-lotus-palace .royal-family-section,
+.theme-lotus-palace .royal-rsvp-section{padding-left:clamp(22px,5vw,70px);padding-right:clamp(22px,5vw,70px)}
+.theme-lotus-palace .date-panel{width:min(355px,calc(100% - 20px))}
+.theme-lotus-palace .royal-venue,.theme-lotus-palace .royal-event-list,.theme-lotus-palace .royal-gallery,.theme-lotus-palace .family-columns{width:min(100%,850px)}
+.theme-lotus-palace .royal-event-list{max-width:700px}
+.theme-lotus-palace .royal-gallery{max-width:850px}
+.theme-lotus-palace .family-columns{max-width:900px}
+.theme-lotus-palace .royal-rsvp-section form{width:min(100%,470px)}
+.theme-lotus-palace .royal-footer{margin-top:12px}
+
+/* Avoid continuous paint/compositing work while the guest scrolls. */
+.theme-lotus-palace .royal-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+.theme-lotus-palace .royal-hero:before,
+.theme-lotus-palace .hero-monogram,
+.theme-lotus-palace .hero-ornament,
+.theme-lotus-palace .lotus-petal-field span{animation:none!important}
+.theme-lotus-palace .lotus-petal-field{display:none!important}
+.theme-lotus-palace .royal-letter,
+.theme-lotus-palace .royal-date-section,
+.theme-lotus-palace .royal-events-section,
+.theme-lotus-palace .royal-gallery-section,
+.theme-lotus-palace .royal-rsvp-section{
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+.theme-lotus-palace .royal-gallery figure,
+.theme-lotus-palace .royal-event,
+.theme-lotus-palace .royal-rsvp-options label{transition:none}
+.theme-lotus-palace .royal-gallery figure:hover,
+.theme-lotus-palace .royal-event:hover,
+.theme-lotus-palace .royal-rsvp-options label:hover{transform:none}
+.theme-lotus-palace .paper-frame,
+.theme-lotus-palace .royal-venue,
+.theme-lotus-palace .family-columns article,
+.theme-lotus-palace .royal-gallery figure{box-shadow:0 8px 22px #294c3c0d}
+@media(max-width:650px){
+  .theme-lotus-palace .royal-countdown,
+  .theme-lotus-palace .royal-hero,
+  .theme-lotus-palace .royal-letter,
+  .theme-lotus-palace .royal-date-section,
+  .theme-lotus-palace .royal-events-section,
+  .theme-lotus-palace .royal-gallery-section,
+  .theme-lotus-palace .royal-dress-section,
+  .theme-lotus-palace .royal-family-section,
+  .theme-lotus-palace .royal-rsvp-section{margin:9px 10px;border-radius:16px}
+  .theme-lotus-palace .royal-countdown{padding:26px 12px 23px}
+  .theme-lotus-palace .royal-letter{padding:42px 10px}
+  .theme-lotus-palace .paper-inner{padding-left:18px;padding-right:18px}
+  .theme-lotus-palace .royal-date-section,
+  .theme-lotus-palace .royal-events-section,
+  .theme-lotus-palace .royal-gallery-section,
+  .theme-lotus-palace .royal-dress-section,
+  .theme-lotus-palace .royal-family-section,
+  .theme-lotus-palace .royal-rsvp-section{padding-left:18px;padding-right:18px}
+}
