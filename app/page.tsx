@@ -1,20 +1,60 @@
 "use client";
-import { FormEvent, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
-type Wedding={id:string;partner_one:string;partner_two:string};
-type Invite={id:string;group_type:string;recipient_label:string;invitee_names:string[];phone:string|null;guest_count:number;token:string;rsvp_status:string};
-export default function Home(){
- const [session,setSession]=useState<any>(null),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[wedding,setWedding]=useState<Wedding|null>(null),[invites,setInvites]=useState<Invite[]>([]),[notice,setNotice]=useState("");
- const [one,setOne]=useState(""),[two,setTwo]=useState(""),[date,setDate]=useState(""),[venue,setVenue]=useState(""),[address,setAddress]=useState(""),[kind,setKind]=useState("single"),[label,setLabel]=useState(""),[names,setNames]=useState(""),[phone,setPhone]=useState(""),[count,setCount]=useState("1");
- async function refresh(uid:string){if(!supabase)return;const {data:w}=await supabase.from("weddings").select("*").eq("owner_id",uid).limit(1).maybeSingle();if(w){setWedding(w);const {data}=await supabase.from("invitations").select("*").eq("wedding_id",w.id).order("created_at",{ascending:false});setInvites(data||[]);}}
- useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>{setSession(data.session);if(data.session)refresh(data.session.user.id)});const {data:l}=supabase.auth.onAuthStateChange((_e,s)=>{setSession(s);if(s)refresh(s.user.id);else{setWedding(null);setInvites([])}});return()=>l.subscription.unsubscribe();},[]);
- async function login(e:FormEvent){e.preventDefault();if(!supabase)return;const {error}=await supabase.auth.signInWithPassword({email,password});setNotice(error?.message||"Signed in.");}
- async function signup(){if(!supabase)return;const {error}=await supabase.auth.signUp({email,password});setNotice(error?.message||"Account created. Check email if confirmation is enabled.");}
- async function createWedding(e:FormEvent){e.preventDefault();if(!supabase||!session)return;const {data,error}=await supabase.from("weddings").insert({owner_id:session.user.id,partner_one:one,partner_two:two,wedding_date:date||null,venue_name:venue||null,venue_address:address||null}).select().single();if(data)setWedding(data);setNotice(error?.message||"Wedding workspace created.");}
- async function addInvite(e:FormEvent){e.preventDefault();if(!supabase||!wedding)return;const {data,error}=await supabase.from("invitations").insert({wedding_id:wedding.id,group_type:kind,recipient_label:label,invitee_names:names.split(",").map(x=>x.trim()).filter(Boolean),phone,guest_count:Number(count)||1}).select().single();if(data){setInvites([data,...invites]);setLabel("");setNames("");setPhone("");}setNotice(error?.message||"Invitation created.");}
- async function copy(token:string){await navigator.clipboard.writeText(location.origin+"/i/"+token);setNotice("Invitation link copied.");}
- const client = supabase;
- if(!client)return <main className="center">Add Supabase credentials to .env.local</main>;
- if(!session)return <main className="center"><section className="card auth"><p className="eyebrow">VOW & GATHER</p><h1>Every guest deserves a personal welcome.</h1><p>Sign in to manage your wedding invitations.</p><form onSubmit={login}><label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button>Sign in</button><button type="button" className="secondary" onClick={signup}>Create admin account</button></form><p className="notice">{notice}</p></section></main>;
- return <main className="shell"><header><a className="brand">V<span>✦</span>G</a><span>{session.user.email} <button className="secondary small" onClick={()=>client.auth.signOut()}>Sign out</button></span></header><section className="hero"><p className="eyebrow">YOUR WEDDING, BEAUTIFULLY CONNECTED</p><h1>{wedding? wedding.partner_one+" & "+wedding.partner_two:"Create your wedding space"}</h1><p>Thoughtful invitations, one guest at a time.</p></section>{!wedding?<section className="card"><h2>Wedding details</h2><form onSubmit={createWedding}><label>Partner one<input required value={one} onChange={e=>setOne(e.target.value)} placeholder="Riya"/></label><label>Partner two<input required value={two} onChange={e=>setTwo(e.target.value)} placeholder="Aryan"/></label><label>Wedding date<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><label>Venue name<input value={venue} onChange={e=>setVenue(e.target.value)} placeholder="The Garden Palace"/></label><label>Venue address<input value={address} onChange={e=>setAddress(e.target.value)} placeholder="City, location"/></label><button>Create wedding workspace</button></form></section>:<><section className="stats"><div className="card"><small>INVITATIONS</small><strong>{invites.length}</strong></div><div className="card"><small>PENDING RSVP</small><strong>{invites.filter(i=>i.rsvp_status==="pending").length}</strong></div><div className="card"><small>GUESTS INVITED</small><strong>{invites.reduce((n,i)=>n+i.guest_count,0)}</strong></div></section><div className="columns"><section className="card"><p className="eyebrow">GUEST BOOK</p><h2>Add an invitation</h2><form onSubmit={addInvite}><label>Invitation type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="single">Single guest</option><option value="couple">Couple</option><option value="family">Family</option></select></label><label>Greeting name<input required value={label} onChange={e=>setLabel(e.target.value)} placeholder="The Sharma Family"/></label><label>Invitee names<input required value={names} onChange={e=>setNames(e.target.value)} placeholder="Rahul Sharma, Priya Sharma"/></label><label>WhatsApp number<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91..."/></label><label>Guest count<input type="number" min="1" max="30" value={count} onChange={e=>setCount(e.target.value)}/></label><button>Create personal invitation</button></form><p className="muted">One shared private link is generated per guest, couple or family.</p></section><section className="card"><p className="eyebrow">YOUR INVITATIONS</p><h2>Guest list</h2>{invites.length===0?<p>No invitations yet. Add your first guest.</p>:invites.map(i=><article className="guest" key={i.id}><div><b>{i.recipient_label}</b><small>{i.group_type} · {i.guest_count} guest(s) · {i.phone||"No phone"}</small></div><button className="small" onClick={()=>copy(i.token)}>Copy link</button><a className="small" href={"/i/"+i.token} target="_blank">Preview</a></article>)}</section></div></>}{notice&&<p className="notice">{notice}</p>}</main>;
+
+import Link from "next/link";
+
+const features = [
+  { number: "01", title: "A welcome that feels personal", copy: "Every guest receives a greeting made for them — whether they are attending alone, as a couple, or with family." },
+  { number: "02", title: "One private invitation link", copy: "Create one invitation for a person, couple, or household. Share it directly without putting names in the URL." },
+  { number: "03", title: "A clearer guest list", copy: "Keep guest groups, contact numbers, event details, and RSVP responses together in one place." },
+];
+
+export default function Home() {
+  return (
+    <main className="landing">
+      <nav className="landing-nav">
+        <Link href="/" className="wordmark">The Wedding <i>✳</i> Edit</Link>
+        <div className="nav-links"><a href="#how-it-works">How it works</a><a href="#features">Features</a><Link href="/admin" className="nav-cta">Open workspace <span>↗</span></Link></div>
+      </nav>
+      <section className="landing-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">A MORE THOUGHTFUL WAY TO INVITE</p>
+          <h1>Make every<br/><em>invitation</em> feel<br/>like it was made<br/>just for them.</h1>
+          <p className="hero-lede">Beautiful, personal wedding invitations — with a simpler way to manage every guest, household, and reply.</p>
+          <div className="hero-actions"><Link href="/admin" className="primary-cta">Create your wedding space <span>↗</span></Link><a href="#how-it-works" className="text-cta">See how it works ↓</a></div>
+          <div className="hero-proof"><span className="proof-dot"/> PERSONAL INVITATIONS. ONE PLACE.</div>
+        </div>
+        <div className="hero-art" aria-label="Illustrated wedding invitation preview">
+          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
+          <div className="flower flower-a">✿</div><div className="flower flower-b">✳</div>
+          <div className="invite-preview">
+            <div className="preview-top">THE HONOUR OF YOUR PRESENCE</div>
+            <div className="preview-flourish">❧</div>
+            <div className="preview-small">TO CELEBRATE THE WEDDING OF</div>
+            <div className="preview-names">Aarav <span>&</span><br/>Meera</div>
+            <div className="preview-rule"/>
+            <div className="preview-date">SUNDAY · 18 FEBRUARY 2027</div>
+            <div className="preview-venue">The Garden Courtyard<br/>Nagpur, Maharashtra</div>
+            <div className="preview-bottom">WITH LOVE, WE INVITE YOU</div>
+          </div>
+          <div className="floating-note"><span>✧</span><div><b>A personal hello</b><small>Dear Sharma Family,</small></div></div>
+          <div className="art-caption">A LITTLE MORE PERSONAL <span>✦</span></div>
+        </div>
+      </section>
+      <section className="landing-strip"><span>THOUGHTFUL BY DESIGN</span><span>PRIVATE BY DEFAULT</span><span>MADE FOR EVERY GUEST</span></section>
+      <section className="landing-section" id="how-it-works">
+        <div className="section-intro"><p className="eyebrow">SIMPLE FROM THE FIRST HELLO</p><h2>From your guest list<br/>to their <em>front door.</em></h2></div>
+        <div className="steps">
+          <article><span>01</span><h3>Set up your wedding</h3><p>Add your names, date, venue, and the celebrations you are hosting.</p></article>
+          <article><span>02</span><h3>Build your guest book</h3><p>Add a single guest, a couple, or a whole family with one shared invitation.</p></article>
+          <article><span>03</span><h3>Share & hear back</h3><p>Send each private link and keep track of who is coming.</p></article>
+        </div>
+      </section>
+      <section className="feature-section" id="features">
+        <div className="feature-heading"><p className="eyebrow">THE DETAILS MATTER</p><h2>Everything starts<br/>with a <em>good welcome.</em></h2></div>
+        <div className="feature-list">{features.map(f=><article key={f.number}><span>{f.number}</span><div><h3>{f.title}</h3><p>{f.copy}</p></div><b>↗</b></article>)}</div>
+      </section>
+      <section className="closing-cta"><p className="eyebrow">YOUR DAY. YOUR PEOPLE. YOUR WAY.</p><h2>Let’s make the<br/><em>first hello</em> special.</h2><Link href="/admin" className="primary-cta">Get started <span>↗</span></Link></section>
+      <footer className="landing-footer"><Link href="/" className="wordmark">The Wedding <i>✳</i> Edit</Link><span>Made for the moments that matter.</span><span>© 2026</span></footer>
+    </main>
+  );
 }
