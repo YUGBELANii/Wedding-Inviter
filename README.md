@@ -46,6 +46,7 @@ Copy `.env.example` to `.env.local`, install dependencies and run `npm run dev`.
 - `initial_wedding_inviter_schema`: wedding and invitation tables, owner-based RLS and the initial public invitation lookup.
 - `wedding_inviter_public_frontend_and_rsvp`: wedding events, RSVP response fields, duplicate invitee-name trigger and token-scoped RSVP RPC.
 - `wedding_inviter_gallery_and_invitation_analytics`: wedding gallery, invitation open tracking and public invitation lookup update.
+- `wedding_inviter_one_workspace_per_owner`: enforces one wedding workspace per admin account.
 
 Wedding, event and gallery management are protected by owner-based RLS. Public invitation and RSVP RPCs are token-scoped and expose only invitation display data.
 
